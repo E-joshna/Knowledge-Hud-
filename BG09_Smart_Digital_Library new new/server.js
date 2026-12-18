@@ -57,6 +57,7 @@ fs.mkdirSync(DATA, { recursive: true });
 fs.mkdirSync(UP, { recursive: true });
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 const SUPABASE_URL = String(process.env.SUPABASE_URL || 'https://xabkdfcazgcgvsxrjttc.supabase.co').trim().replace(/\/+$/, '');
 const SUPABASE_PUBLISHABLE_KEY = String(process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_YOoDTTAKU-n3dSCcmNtMPg_fQz7k7xK').trim();
@@ -72,7 +73,7 @@ app.use(
     cookie: {
       httpOnly: true,
       sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
+      secure: 'auto',
       maxAge: 43200000
     }
   })
